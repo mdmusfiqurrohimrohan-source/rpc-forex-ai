@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPC FOREX AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#0b1220">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">RPC</span>
+        <div>
+            <h2>RPC FOREX AI</h2>
+            <p>Smart Market Intelligence</p>
+        </div>
+    </div>
+    <div class="connection">
+        <span id="connectionDot"></span>
+        <span id="connectionStatus">Checking...</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Market Analysis Dashboard</h1>
+        <p>Smart Forex Analysis using SMC, ICT and Technical Indicators</p>
+    </section>
+
+    <section class="panel settings">
+        <h3>Market Settings</h3>
+
+        <div class="settings-grid">
+            <div>
+                <label>Market Pair</label>
+                <select id="symbol">
+                    <option value="EUR/USD">EUR/USD</option>
+                    <option value="GBP/USD">GBP/USD</option>
+                    <option value="USD/JPY">USD/JPY</option>
+                    <option value="AUD/USD">AUD/USD</option>
+                    <option value="USD/CAD">USD/CAD</option>
+                    <option value="EUR/JPY">EUR/JPY</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Timeframe</label>
+                <select id="timeframe">
+                    <option value="1min">M1</option>
+                    <option value="5min">M5</option>
+                    <option value="15min">M15</option>
+                    <option value="1h">H1</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="analyzeBtn" onclick="startAnalysis()">
+            START ANALYSIS
+        </button>
+    </section>
+
+    <section class="panel main-signal">
+        <div class="section-heading">
+            <h3>AI Trading Signal</h3>
+            <span id="signalTime">Not analyzed</span>
+        </div>
+
+        <div id="signal" class="signal wait">WAIT</div>
+
+        <p id="analysisMessage">
+            Analysis not started.
+        </p>
+
+        <div class="signal-details">
+            <div class="detail">
+                <span>Current Price</span>
+                <strong id="currentPrice">--</strong>
+            </div>
+
+            <div class="detail">
+                <span>Confirmation Score</span>
+                <strong id="confirmationScore">--</strong>
+            </div>
+
+            <div class="detail">
+                <span>Risk Level</span>
+                <strong id="riskLevel">--</strong>
+            </div>
+
+            <div class="detail">
+                <span>Risk Score</span>
+                <strong id="riskScore">--</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="analysis-grid">
+
+        <div class="panel">
+            <h3>SMC Analysis</h3>
+            <div class="row">
+                <span>Market Trend</span>
+                <strong id="smcTrend">--</strong>
+            </div>
+            <div class="row">
+                <span>BOS</span>
+                <strong id="bos">--</strong>
+            </div>
+            <div class="row">
+                <span>CHoCH</span>
+                <strong id="choch">--</strong>
+            </div>
+            <div class="row">
+                <span>Fair Value Gap</span>
+                <strong id="fvg">--</strong>
+            </div>
+            <div class="row">
+                <span>Order Block</span>
+                <strong id="orderBlock" class="ob-zone">--</strong>
+            </div>
+            <div class="row">
+                <span>OB High</span>
+                <strong id="orderBlockHigh">--</strong>
+            </div>
+            <div class="row">
+                <span>OB Low</span>
+                <strong id="orderBlockLow">--</strong>
+            </div>
+            <div class="row">
+                <span>OB Retest</span>
+                <strong id="orderBlockRetest">--</strong>
+            </div>
+            <div class="row">
+                <span>Liquidity</span>
+                <strong id="liquidity">--</strong>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>ICT Analysis</h3>
+            <div class="row">
+                <span>Market Bias</span>
+                <strong id="ictBias">--</strong>
+            </div>
+            <div class="row">
+                <span>Premium / Discount</span>
+                <strong id="premiumDiscount">--</strong>
+            </div>
+            <div class="row">
+                <span>Displacement</span>
+                <strong id="displacement">--</strong>
+            </div>
+            <div class="row">
+                <span>Inducement</span>
+                <strong id="inducement">--</strong>
+            </div>
+            <div class="row">
+                <span>ICT Signal</span>
+                <strong id="ictSignal">--</strong>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Technical Analysis</h3>
+            <div class="row">
+                <span>Trend</span>
+                <strong id="technicalTrend">--</strong>
+            </div>
+            <div class="row">
+                <span>RSI (14)</span>
+                <strong id="rsi">--</strong>
+            </div>
+            <div class="row">
+                <span>EMA 20</span>
+                <strong id="ema20">--</strong>
+            </div>
+            <div class="row">
+                <span>EMA 50</span>
+                <strong id="ema50">--</strong>
+            </div>
+            <div class="row">
+                <span>Technical Signal</span>
+                <strong id="technicalSignal">--</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel risk-panel">
+        <h3>Risk Management</h3>
+        <div class="row">
+            <span>Risk Level</span>
+            <strong id="riskLevelDetails">--</strong>
+        </div>
+        <div class="row">
+            <span>Volatility</span>
+            <strong id="volatility">--</strong>
+        </div>
+        <p id="riskReason">Risk analysis not available.</p>
+    </section>
+
+    <section class="panel">
+        <h3>Market Information</h3>
+        <div class="row">
+            <span>Live Data Connection</span>
+            <strong id="liveDataStatus">Not connected</strong>
+        </div>
+        <div class="row">
+            <span>Available Candles</span>
+            <strong id="candleCount">--</strong>
+        </div>
+    </section>
+
+    <footer>
+        <p>RPC FOREX AI | Smart Analysis System</p>
+        <p>Trading involves risk. AI signals are not guaranteed results.</p>
+    </footer>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
+
