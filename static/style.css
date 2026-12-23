@@ -305,3 +305,261 @@ footer {
 .ob-zone.no-ob {
     color: #a0aabd;
 }
+
+/* RPC FOREX AI - Separate Trading Dashboards */
+.trading-navigation {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.trading-navigation button {
+    flex: 1;
+    max-width: 260px;
+    padding: 14px;
+    border: 1px solid #34445b;
+    border-radius: 10px;
+    background: #172235;
+    color: #cbd5e1;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.trading-navigation button.active {
+    background: #087f65;
+    color: white;
+    border-color: #10b981;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#binaryDashboard .panel {
+    margin-top: 15px;
+}
+
+#binaryDashboard input,
+#binaryDashboard select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border-radius: 8px;
+}
+
+#binaryAnalyzeBtn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* RPC BINARY AI - Advanced Result Cards */
+#binaryDashboard .binary-results {
+    display: grid;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+#binaryDashboard .binary-card {
+    background: rgba(20, 30, 48, 0.88);
+    border: 1px solid rgba(120, 150, 190, 0.2);
+    border-radius: 14px;
+    padding: 17px;
+    min-width: 0;
+}
+
+#binaryDashboard .binary-card h3 {
+    margin: 0 0 14px;
+    font-size: 15px;
+}
+
+#binaryDashboard .binary-card span {
+    display: block;
+    color: #9eafc4;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    margin-bottom: 7px;
+}
+
+#binaryDashboard .binary-card strong {
+    display: block;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+#binaryDashboard .binary-signal-card {
+    text-align: center;
+    padding: 22px;
+}
+
+#binaryDashboard .binary-signal-card h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+#binaryDashboard #binaryReason {
+    color: #b9c7d8;
+    font-size: 13px;
+}
+
+#binaryDashboard .binary-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#binaryDashboard .binary-card-grid > div {
+    background: rgba(120, 150, 190, 0.08);
+    border-radius: 10px;
+    padding: 13px;
+    min-width: 0;
+}
+
+#binaryDashboard .binary-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+}
+
+#binaryDashboard .binary-data-grid > div {
+    border-bottom: 1px solid rgba(120, 150, 190, 0.15);
+    padding-bottom: 9px;
+    min-width: 0;
+}
+
+#binaryDashboard .binary-data-grid strong {
+    font-size: 14px;
+}
+
+#binaryDashboard .binary-card p {
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+@media (min-width: 700px) {
+    #binaryDashboard .binary-card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #binaryDashboard .binary-data-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* Binary mobile readability improvements */
+#binaryDashboard .binary-card span {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#binaryDashboard .binary-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#binaryDashboard .binary-card-grid > div {
+    min-width: 0;
+}
+
+#binaryDashboard .binary-signal-card h2 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+#binaryDashboard .binary-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 600px) {
+    #binaryDashboard .binary-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    #binaryDashboard .binary-card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+
+/* Advanced Forex Intelligence */
+.advanced-section {
+    margin-top: 25px;
+}
+
+.advanced-section > h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: #e8edf7;
+}
+
+.advanced-intro,
+.advanced-disclaimer {
+    color: #8494ad;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.advanced-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.advanced-panel {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.advanced-panel pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-height: 480px;
+    overflow-y: auto;
+    background: #0a1321;
+    border: 1px solid #24344b;
+    border-radius: 8px;
+    padding: 12px;
+    color: #b9c9df;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.advanced-disclaimer {
+    margin-top: 14px;
+}
+
+@media (max-width: 750px) {
+    .advanced-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.rpc-tools-panel {
+  margin: 24px 0; padding: 20px; border: 1px solid var(--border-color, #64748b);
+  border-radius: 14px; background: var(--card-bg, rgba(100,116,139,.08));
+}
+.rpc-tools-panel h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.rpc-tools-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.rpc-tools-panel button { padding: 10px 14px; cursor: pointer; border-radius: 8px; }
+#rpcToolsOutput, #rpcScreenshotOutput {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto;
+  padding: 12px; border-radius: 8px; background: rgba(100,116,139,.10);
+}
+#rpcScreenshotFile { display: block; margin: 12px 0; max-width: 100%; }
+@media(max-width:600px) {
+  .rpc-tools-panel { padding: 14px; }
+  .rpc-tools-actions { flex-direction: column; }
+  .rpc-tools-actions button { width: 100%; }
+}

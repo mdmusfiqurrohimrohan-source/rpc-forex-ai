@@ -8,7 +8,7 @@ API_KEY = os.getenv("TWELVE_DATA_API_KEY")
 BASE_URL = "https://api.twelvedata.com/time_series"
 
 
-def get_market_data(symbol="EUR/USD", interval="1min", outputsize=200):
+def get_market_data(symbol="EUR/USD", interval="1min", outputsize=200, exclude_latest=False):
     if not API_KEY:
         return {
             "success": False,
@@ -50,6 +50,9 @@ def get_market_data(symbol="EUR/USD", interval="1min", outputsize=200):
                 "low": float(item["low"]),
                 "close": float(item["close"])
             })
+
+        if exclude_latest and candles:
+            candles.pop()
 
         return {
             "success": True,

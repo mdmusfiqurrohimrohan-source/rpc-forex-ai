@@ -3,3 +3,11 @@ venv/
 __pycache__/
 *.pyc
 *.log
+
+# Local backups and generated exports
+backups/
+exports/
+*.backup
+*.before_*
+*.tabs-backup
+*.pyc

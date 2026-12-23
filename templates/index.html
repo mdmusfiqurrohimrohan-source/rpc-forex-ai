@@ -26,6 +26,12 @@
     </div>
 </header>
 
+<nav class="trading-navigation">
+    <button id="forexTab" class="active" type="button">FOREX AI</button>
+    <button id="binaryTab" type="button">BINARY AI</button>
+</nav>
+
+
 <main class="container">
 
     <section class="welcome">
@@ -44,8 +50,42 @@
                     <option value="GBP/USD">GBP/USD</option>
                     <option value="USD/JPY">USD/JPY</option>
                     <option value="AUD/USD">AUD/USD</option>
+                    <option value="NZD/USD">NZD/USD</option>
                     <option value="USD/CAD">USD/CAD</option>
+                    <option value="USD/CHF">USD/CHF</option>
+                    <option value="EUR/GBP">EUR/GBP</option>
                     <option value="EUR/JPY">EUR/JPY</option>
+                    <option value="GBP/JPY">GBP/JPY</option>
+                    <option value="AUD/JPY">AUD/JPY</option>
+                    <option value="NZD/JPY">NZD/JPY</option>
+                    <option value="CAD/JPY">CAD/JPY</option>
+                    <option value="CHF/JPY">CHF/JPY</option>
+                    <option value="EUR/AUD">EUR/AUD</option>
+                    <option value="EUR/CAD">EUR/CAD</option>
+                    <option value="EUR/CHF">EUR/CHF</option>
+                    <option value="EUR/NZD">EUR/NZD</option>
+                    <option value="GBP/AUD">GBP/AUD</option>
+                    <option value="GBP/CAD">GBP/CAD</option>
+                    <option value="GBP/CHF">GBP/CHF</option>
+                    <option value="GBP/NZD">GBP/NZD</option>
+                    <option value="AUD/CAD">AUD/CAD</option>
+                    <option value="AUD/CHF">AUD/CHF</option>
+                    <option value="AUD/NZD">AUD/NZD</option>
+                    <option value="CAD/CHF">CAD/CHF</option>
+                    <option value="NZD/CAD">NZD/CAD</option>
+                    <option value="NZD/CHF">NZD/CHF</option>
+                    <option value="EUR/SEK">EUR/SEK</option>
+                    <option value="EUR/NOK">EUR/NOK</option>
+                    <option value="USD/SEK">USD/SEK</option>
+                    <option value="USD/NOK">USD/NOK</option>
+                    <option value="USD/SGD">USD/SGD</option>
+                    <option value="USD/HKD">USD/HKD</option>
+                    <option value="USD/TRY">USD/TRY</option>
+                    <option value="USD/MXN">USD/MXN</option>
+                    <option value="USD/ZAR">USD/ZAR</option>
+                    <option value="USD/PLN">USD/PLN</option>
+                    <option value="USD/THB">USD/THB</option>
+                    <option value="USD/CNH">USD/CNH</option>
                 </select>
             </div>
 
@@ -222,9 +262,210 @@
         <p>Trading involves risk. AI signals are not guaranteed results.</p>
     </footer>
 
+
+    <section class="panel trade-setup">
+        <h3>Professional Trade Setup</h3>
+        <div class="row"><span>Trade Direction</span><strong id="tradeDirection">WAITING</strong></div>
+        <div class="row"><span>Entry Price</span><strong id="tradeEntry">--</strong></div>
+        <div class="row"><span>Stop Loss</span><strong id="tradeSL">--</strong></div>
+        <div class="row"><span>Take Profit 1</span><strong id="tradeTP1">--</strong></div>
+        <div class="row"><span>Take Profit 2</span><strong id="tradeTP2">--</strong></div>
+        <div class="row"><span>Take Profit 3</span><strong id="tradeTP3">--</strong></div>
+        <div class="row"><span>Risk / Reward</span><strong id="tradeRR">--</strong></div>
+        <p id="tradeSetupMessage">Waiting for a valid trading signal.</p>
+    </section>
+
+    <section class="panel decision-panel">
+        <h3>Smart Decision Intelligence</h3>
+        <div class="row"><span>Market Strength</span><strong id="marketStrength">--</strong></div>
+        <div class="row"><span>Directional Strength</span><strong id="directionalStrength">--</strong></div>
+        <div class="row"><span>BUY Score</span><strong id="buyScore">--</strong></div>
+        <div class="row"><span>SELL Score</span><strong id="sellScore">--</strong></div>
+        <div class="row"><span>Engine Agreement</span><strong id="engineAgreement">--</strong></div>
+        <div class="row"><span>Signal Conflict</span><strong id="signalConflict">--</strong></div>
+        <p id="decisionReasons">Waiting for analysis.</p>
+    </section>
+
+
+    <section class="advanced-section">
+        <h2>ADVANCED FOREX INTELLIGENCE</h2>
+        <p class="advanced-intro">Detailed analysis from the advanced market engines.</p>
+
+        <div class="advanced-grid">
+            <section class="panel advanced-panel">
+                <h3>Advanced SMC / ICT</h3>
+                <pre id="advSmcIct">Waiting for analysis...</pre>
+            </section>
+
+            <section class="panel advanced-panel">
+                <h3>Advanced Indicators</h3>
+                <pre id="advIndicators">Waiting for analysis...</pre>
+            </section>
+
+            <section class="panel advanced-panel">
+                <h3>Pattern Detection</h3>
+                <pre id="advPatterns">Waiting for analysis...</pre>
+            </section>
+
+            <section class="panel advanced-panel">
+                <h3>Data Quality</h3>
+                <pre id="advDataQuality">Waiting for analysis...</pre>
+            </section>
+
+            <section class="panel advanced-panel">
+                <h3>Volatility Analysis</h3>
+                <pre id="advVolatility">Waiting for analysis...</pre>
+            </section>
+        </div>
+
+        <p class="advanced-disclaimer">
+            Advanced analytics are heuristic estimates, not guaranteed trading signals.
+            Confirmation scores are not win probabilities.
+        </p>
+    </section>
+
 </main>
 
+<section id="binaryDashboard" class="container" hidden>
+    <section class="panel">
+        <h2>RPC BINARY AI</h2>
+        <p>Advanced Binary Options Analysis</p>
+
+        <label for="binaryMarket">Select Market</label>
+        <input id="binaryMarket" type="text" list="binaryMarketList"
+               placeholder="Search or select market, e.g. EUR/USD">
+        <datalist id="binaryMarketList">
+            <option value="EUR/USD"></option>
+            <option value="GBP/USD"></option>
+            <option value="USD/JPY"></option>
+            <option value="AUD/USD"></option>
+            <option value="NZD/USD"></option>
+            <option value="USD/CAD"></option>
+            <option value="USD/CHF"></option>
+            <option value="EUR/JPY"></option>
+            <option value="GBP/JPY"></option>
+            <option value="EUR/GBP"></option>
+            <option value="AUD/JPY"></option>
+            <option value="EUR/AUD"></option>
+            <option value="GBP/AUD"></option>
+            <option value="XAU/USD"></option>
+            <option value="XAG/USD"></option>
+            <option value="BTC/USD"></option>
+            <option value="ETH/USD"></option>
+            <option value="LTC/USD"></option>
+            <option value="XRP/USD"></option>
+            <option value="SOL/USD"></option>
+        </datalist>
+        <p>OTC availability depends on your broker's market data.</p>
+
+        <label for="binaryTimeframe">Analysis Timeframe</label>
+        <select id="binaryTimeframe">
+            <option value="1min">1 Minute</option>
+            <option value="5min">5 Minutes</option>
+            <option value="15min">15 Minutes</option>
+        </select>
+
+        <label for="binaryExpiry">Trade Expiry</label>
+        <select id="binaryExpiry">
+            <option value="1">1 Minute</option>
+            <option value="2">2 Minutes</option>
+            <option value="3">3 Minutes</option>
+            <option value="5">5 Minutes</option>
+            <option value="10">10 Minutes</option>
+            <option value="15">15 Minutes</option>
+        </select>
+
+        <button id="binaryAnalyzeBtn" type="button">
+            START BINARY ANALYSIS
+        </button>
+
+        <div id="binaryResults" class="binary-results">
+            <div class="binary-card binary-signal-card">
+                <span>TRADE SIGNAL</span>
+                <h2 id="binarySignal" class="signal wait">WAITING</h2>
+                <p id="binaryReason">Analysis is waiting.</p>
+            </div>
+
+            <div class="binary-card-grid">
+                <div class="binary-card"><span>CONFIRMATION</span><strong id="binConfirmation">--</strong></div>
+                <div class="binary-card"><span>ENTRY QUALITY</span><strong id="binEntryQuality">--</strong></div>
+                <div class="binary-card"><span>VOLATILITY</span><strong id="binVolatility">--</strong></div>
+                <div class="binary-card"><span>TREND STRENGTH</span><strong id="binTrendStrength">--</strong></div>
+            </div>
+
+            <div class="binary-card">
+                <h3>CALL / PUT SCORES</h3>
+                <div class="binary-card-grid">
+                    <div><span>CALL SCORE</span><strong id="binCallScore">--</strong></div>
+                    <div><span>PUT SCORE</span><strong id="binPutScore">--</strong></div>
+                </div>
+            </div>
+
+            <div class="binary-card">
+                <h3>MARKET INDICATORS</h3>
+                <div class="binary-data-grid">
+                    <div><span>Market</span><strong id="binMarket">--</strong></div>
+                    <div><span>Timeframe</span><strong id="binTimeframe">--</strong></div>
+                    <div><span>Expiry</span><strong id="binExpiry">--</strong></div>
+                    <div><span>Current Price</span><strong id="binPrice">--</strong></div>
+                    <div><span>EMA 20</span><strong id="binEma20">--</strong></div>
+                    <div><span>EMA 50</span><strong id="binEma50">--</strong></div>
+                    <div><span>RSI 14</span><strong id="binRsi">--</strong></div>
+                    <div><span>ATR</span><strong id="binAtr">--</strong></div>
+                    <div><span>ATR Percentage</span><strong id="binAtrPercent">--</strong></div>
+                    <div><span>Support</span><strong id="binSupport">--</strong></div>
+                    <div><span>Resistance</span><strong id="binResistance">--</strong></div>
+                </div>
+            </div>
+
+            <div class="binary-card">
+                <h3>EXPIRY ANALYSIS</h3>
+                <div class="binary-data-grid">
+                    <div><span>Expiry Momentum</span><strong id="binExpiryMomentum">--</strong></div>
+                    <div><span>Candles Checked</span><strong id="binExpiryCandles">--</strong></div>
+                </div>
+                <p id="binResolutionNotice">--</p>
+            </div>
+            <div class="binary-card">
+                <h3>MARKET PATTERNS</h3>
+                <p id="binPatterns">--</p>
+            </div>
+
+            <div class="binary-card">
+                <h3>CONFIRMATIONS</h3>
+                <p id="binConfirmations">--</p>
+            </div>
+
+            <div class="binary-card">
+                <h3>DATA SOURCE & NOTICE</h3>
+                <p id="binDataSource">--</p>
+                <p>Confirmation score is not a guaranteed win probability.</p>
+            </div>
+        </div>
+
+        <p id="binaryMessage" hidden></p>
+    </section>
+</section>
+
+
 <script src="/static/app.js"></script>
+
+<section class="rpc-tools-panel" id="rpcToolsPanel">
+  <h2>ADVANCED CHART & BACKTEST TOOLS</h2>
+  <p>Visual chart, PNG export, historical backtest and screenshot validation.</p>
+  <div class="rpc-tools-actions">
+    <button type="button" id="rpcVisualBtn">RUN VISUAL ANALYSIS</button>
+    <button type="button" id="rpcExportBtn">DOWNLOAD CHART PNG</button>
+    <button type="button" id="rpcForexBacktestBtn">FOREX BACKTEST</button>
+    <button type="button" id="rpcBinaryBacktestBtn">BINARY BACKTEST</button>
+  </div>
+  <pre id="rpcToolsOutput">Ready. Select a market in the dashboard first.</pre>
+  <h3>CHART SCREENSHOT VALIDATION</h3>
+  <input type="file" id="rpcScreenshotFile" accept="image/png,image/jpeg,image/webp" capture="environment">
+  <button type="button" id="rpcScreenshotBtn">VALIDATE SCREENSHOT</button>
+  <p id="rpcScreenshotOutput">Vision AI is not connected. Screenshot validation only.</p>
+</section>
+
 </body>
 </html>
 
